@@ -9,6 +9,7 @@ On 70 Telegram messages it had never seen, a plain AI assistant would have offer
 You're at dinner. Mia drops the bill in the group chat: 60 for four of you. Your Even G2 glasses, dark all evening, show one card: *Mia asks · 15 GRAM · dinner · wallet on her profile*. You press the R1 ring under the table. Gram leaves a small capped wallet you own, and a receipt lands in the chat from your account before the plates are cleared.
 
 **Try it:** [thruppence.vercel.app/try](https://thruppence.vercel.app/try/) — message the bot, press the ring on the page, and a real transfer lands on TON testnet.
+**Watch it:** [2½-minute demo](https://youtu.be/M7Yd_FVIjAg) · **Install it:** `com.thruppence.app` on Even Hub (beta), or the `.ehpk` from [Releases](https://github.com/RaYYeR220/thruppence/releases).
 
 ---
 

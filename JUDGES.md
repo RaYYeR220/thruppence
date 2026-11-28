@@ -1,5 +1,7 @@
 # Review Thruppence in five minutes
 
+Prefer to watch first? The [2½-minute demo](https://youtu.be/M7Yd_FVIjAg) shows a real run end to end.
+
 ## 1. Pay a real ask yourself (2 min)
 
 1. Open **[thruppence.vercel.app/try](https://thruppence.vercel.app/try/)**. The black panel is the G2 lens, drawn by the same code the glasses run.
@@ -38,7 +40,7 @@ pnpm --filter @thruppence/glasses dev
 pnpm --filter @thruppence/glasses simulate     # Even Hub simulator, opens the app
 ```
 
-The packaged plugin (`thruppence.ehpk`) is attached to the latest GitHub release and installs on a G2 through Even Hub's private builds.
+The plugin is on Even Hub as `com.thruppence.app` (beta channel), and the packaged `thruppence.ehpk` is attached to the latest GitHub release.
 
 ## Where things are
 
