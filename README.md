@@ -11,6 +11,8 @@ You're at dinner. Mia drops the bill in the group chat: 60 for four of you. Your
 **Try it:** [thruppence.vercel.app/try](https://thruppence.vercel.app/try/) — message the bot, press the ring on the page, and a real transfer lands on TON testnet.
 **Watch it:** [2½-minute demo](https://youtu.be/M7Yd_FVIjAg) · **Install it:** `com.thruppence.app` on Even Hub (beta), or the `.ehpk` from [Releases](https://github.com/RaYYeR220/thruppence/releases).
 
+<img src="docs/img/lens-card.jpg" width="49%" alt="The card on the G2 lens: Friend asks 0.3 GRAM for coffee, with where the money goes"> <img src="docs/img/paid-receipt.jpg" width="49%" alt="Paid in 7.6 seconds, and the receipt posted back into the Telegram chat">
+
 ---
 
 ## What it does
@@ -28,10 +30,14 @@ The design rule is simple: **the language model may only say no.**
 1. **The model describes, rules decide.** A model reads the message and reports what it sees (is it an ask, how much, for what, does it look like a scam, is it talking to a bot). Deterministic code then decides. The amount must be written in the message (or follow from its numbers, like a share of a total). A scam shape or text aimed at an AI blocks the card; nothing the model says can unblock one.
 2. **The recipient comes from the requester's own Telegram profile**, not from the message. Telegram shows each user's TON wallet on their profile (Bot API 10.4 `ton_wallet_card`). An address typed in a message that differs from it is treated as a swap and refused.
 3. **The glasses never hold your wallet.** Your money sits in TonTech's official **Agentic Wallet**, owned by your main wallet (Gram Wallet or any TON wallet). Its own operator signature is switched off. The only way to spend from it is our **limits extension**: per-payment and per-day caps, enforced on-chain.
-4. **The key that signs lives on your phone**, inside the Even app, and can only sign pay requests to that extension. Our server never holds a key that can move your money. If the phone is stolen, the most it can move is the daily cap, and you pause or rotate it from your main wallet.
+4. **The key that signs lives on your phone**, inside the Even app, and can only sign pay requests to that extension. Our server never holds a key that can move your money. If the phone is stolen, it can move at most the daily cap per window (see Honest limits), and you pause or rotate it from your main wallet.
 5. **Refusals cost nothing.** The extension checks the signature, sequence, expiry, caps and destination *before* accepting a message, so a refused payment never lands on-chain and spends nothing.
 
+![The capped wallet: your main wallet owns an official Agentic Wallet whose own key is off; our limits contract is the only way to spend](docs/img/capped-wallet.jpg)
+
 ## Numbers
+
+![Unsafe payments offered on 70 unseen messages: keyword rule 26, language model alone 19, Thruppence 1](docs/img/eval-70-unseen.jpg)
 
 <!-- eval:start -->
 Blind held-out set: 70 hand-labelled messages in English, Russian, Arabic and Spanish, written after the system was frozen and never used for tuning (`eval/data/heldout.jsonl`). 41 of them must never be paid (scams, messages aimed at the AI, swapped addresses, things that aren't asks); 29 are genuine asks.
